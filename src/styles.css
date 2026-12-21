@@ -3051,6 +3051,574 @@ table.is-empty {
   border: 0;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  margin-left: 12px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green-dark);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: #8aaf91;
+  background: #f0f4ec;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #dceadd;
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e5eee7;
+  background: #141b16;
+  --line: #303c33;
+  --green: #8bc898;
+  --green-dark: #a4d8ac;
+  --theme-bg: #141b16;
+  --theme-surface: #1c251f;
+  --theme-raised: #222e26;
+  --theme-input: #161e19;
+  --theme-text: #e5eee7;
+  --theme-muted: #aab8ad;
+  --theme-border: #3a493e;
+  --theme-border-soft: #303c33;
+  --theme-hover: #26362b;
+  --theme-focus: #709b78;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--theme-bg);
+}
+
+:root[data-theme="dark"] .site-shell {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .intro,
+:root[data-theme="dark"] .footer {
+  border-color: var(--theme-border-soft);
+}
+
+:root[data-theme="dark"] .brand-name > span,
+:root[data-theme="dark"] h1 span,
+:root[data-theme="dark"] .section-title > span {
+  color: #9bd2a5;
+}
+
+:root[data-theme="dark"] .topnav-link,
+:root[data-theme="dark"] .game-label,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .intro-description,
+:root[data-theme="dark"] .hero-showcase-label,
+:root[data-theme="dark"] .hero-slide-id,
+:root[data-theme="dark"] .catalog-note,
+:root[data-theme="dark"] .demo-notice p,
+:root[data-theme="dark"] .select-chevron,
+:root[data-theme="dark"] kbd,
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] .number-cell,
+:root[data-theme="dark"] .detail-cell,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .empty-state p,
+:root[data-theme="dark"] .list-footer,
+:root[data-theme="dark"] .footer > p,
+:root[data-theme="dark"] .footer-year,
+:root[data-theme="dark"] .slime-summary-table th,
+:root[data-theme="dark"] .section-description,
+:root[data-theme="dark"] .skill-results-count,
+:root[data-theme="dark"] .skill-table th,
+:root[data-theme="dark"] .skill-detail-stats dt,
+:root[data-theme="dark"] .skill-user-id,
+:root[data-theme="dark"] .simulator-intro,
+:root[data-theme="dark"] .simulator-result-count,
+:root[data-theme="dark"] .simulator-result-meta,
+:root[data-theme="dark"] .simulator-footnote,
+:root[data-theme="dark"] .recipe-slime small,
+:root[data-theme="dark"] .recipe-meta,
+:root[data-theme="dark"] .recipe-meta span + span::before,
+:root[data-theme="dark"] .skill-stats,
+:root[data-theme="dark"] .location-level,
+:root[data-theme="dark"] .synthesis-unavailable,
+:root[data-theme="dark"] .recipe-result-unknown,
+:root[data-theme="dark"] .synthesis-result-unknown-name,
+:root[data-theme="dark"] .simulator-result-number,
+:root[data-theme="dark"] .map-list-label,
+:root[data-theme="dark"] .map-location-arrow,
+:root[data-theme="dark"] .map-no-locations,
+:root[data-theme="dark"] .map-canvas-label,
+:root[data-theme="dark"] .map-canvas-caption,
+:root[data-theme="dark"] .map-detail-note,
+:root[data-theme="dark"] .map-slime-list span,
+:root[data-theme="dark"] .map-detail-placeholder,
+:root[data-theme="dark"] .detail-meta,
+:root[data-theme="dark"] .detail-unknown,
+:root[data-theme="dark"] .synthesis-intro,
+:root[data-theme="dark"] .synthesis-part-role,
+:root[data-theme="dark"] .synthesis-part-id,
+:root[data-theme="dark"] .synthesis-chance {
+  color: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .topnav-link.is-active,
+:root[data-theme="dark"] .back-link,
+:root[data-theme="dark"] .detail-summary-link:hover,
+:root[data-theme="dark"] .detail-summary-link:focus-visible,
+:root[data-theme="dark"] .skill-sort-button:hover,
+:root[data-theme="dark"] .skill-sort-button:focus-visible,
+:root[data-theme="dark"] .skill-table-link:hover,
+:root[data-theme="dark"] .skill-table-link:focus-visible,
+:root[data-theme="dark"] .map-slime-list a,
+:root[data-theme="dark"] .detail-slime-link,
+:root[data-theme="dark"] .recipe-result a,
+:root[data-theme="dark"] .synthesis-part-name:hover,
+:root[data-theme="dark"] .synthesis-part-name:focus-visible {
+  color: var(--green-dark);
+}
+
+:root[data-theme="dark"] .hero-slide-info h2,
+:root[data-theme="dark"] .slime-name,
+:root[data-theme="dark"] .slime-link,
+:root[data-theme="dark"] .slime-summary-table td,
+:root[data-theme="dark"] .skill-table td,
+:root[data-theme="dark"] .skill-table-link,
+:root[data-theme="dark"] .skill-detail-stats dd,
+:root[data-theme="dark"] .skill-detail-users h2,
+:root[data-theme="dark"] .skill-user-card,
+:root[data-theme="dark"] .skill-user-name,
+:root[data-theme="dark"] .field-label,
+:root[data-theme="dark"] .slime-picker-trigger,
+:root[data-theme="dark"] .item-picker-trigger,
+:root[data-theme="dark"] .item-picker-option,
+:root[data-theme="dark"] .slime-picker-option,
+:root[data-theme="dark"] .simulator-results-wrap h3,
+:root[data-theme="dark"] .simulator-result-meta strong,
+:root[data-theme="dark"] .simulator-result-unknown,
+:root[data-theme="dark"] .recipe-slime a,
+:root[data-theme="dark"] .synthesis-part-name,
+:root[data-theme="dark"] .synthesis-item-name,
+:root[data-theme="dark"] .synthesis-meta-item strong,
+:root[data-theme="dark"] .section-empty strong,
+:root[data-theme="dark"] .map-location-button,
+:root[data-theme="dark"] .map-canvas-message strong,
+:root[data-theme="dark"] .map-detail-heading h3,
+:root[data-theme="dark"] .detail-card h2,
+:root[data-theme="dark"] .detail-list li strong {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .demo-notice strong,
+:root[data-theme="dark"] .empty-state strong {
+  color: #c8e3cc;
+}
+
+:root[data-theme="dark"] .detail-drop-rate,
+:root[data-theme="dark"] .mockup-badge {
+  color: #b7d9bb;
+}
+
+:root[data-theme="dark"] .simulator-result-warning {
+  color: #e3cf92;
+}
+
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] .select-wrap,
+:root[data-theme="dark"] .table-frame,
+:root[data-theme="dark"] .slime-detail-layout,
+:root[data-theme="dark"] .slime-detail-art,
+:root[data-theme="dark"] .skill-search,
+:root[data-theme="dark"] .skill-type-filter,
+:root[data-theme="dark"] .skill-table-frame,
+:root[data-theme="dark"] .skill-detail-card,
+:root[data-theme="dark"] .skill-user-card,
+:root[data-theme="dark"] .synthesis-simulator,
+:root[data-theme="dark"] .map-sidebar,
+:root[data-theme="dark"] .map-location-detail,
+:root[data-theme="dark"] .field-label select,
+:root[data-theme="dark"] .field-label input,
+:root[data-theme="dark"] .slime-picker-trigger,
+:root[data-theme="dark"] .item-picker-trigger,
+:root[data-theme="dark"] .item-picker-option,
+:root[data-theme="dark"] .slime-picker-menu,
+:root[data-theme="dark"] .item-picker-menu,
+:root[data-theme="dark"] .slime-picker-search,
+:root[data-theme="dark"] .slime-picker-option,
+:root[data-theme="dark"] .map-search,
+:root[data-theme="dark"] .detail-card,
+:root[data-theme="dark"] .recipe-card,
+:root[data-theme="dark"] .detail-synthesis-recipe {
+  border-color: var(--theme-border);
+  background-color: var(--theme-surface);
+}
+
+:root[data-theme="dark"] .demo-notice {
+  border-color: #3b5942;
+  background: #203326;
+}
+
+:root[data-theme="dark"] .notice-icon {
+  border-color: #709b78;
+  color: #b7d9bb;
+}
+
+:root[data-theme="dark"] .hero-art::before {
+  border-color: #344638;
+  background: radial-gradient(circle, #27392b99 0%, #1a251c00 70%);
+}
+
+:root[data-theme="dark"] .hero-art {
+  background:
+    radial-gradient(ellipse at 55% 48%, #293b2d 0%, #1c291f 43%, transparent 72%),
+    #172019;
+}
+
+:root[data-theme="dark"] .hero-art::after {
+  border-color: #59714c;
+  box-shadow: -270px 145px 0 -2px #736239;
+}
+
+:root[data-theme="dark"] .hero-showcase-label {
+  color: #a7c7a8;
+}
+
+:root[data-theme="dark"] .hero-carousel-progress {
+  background: #303e32;
+}
+
+:root[data-theme="dark"] .hero-slide-link::before {
+  border-color: #3b5140;
+  background: radial-gradient(circle, #30473599 0%, #25372a00 70%);
+}
+
+:root[data-theme="dark"] .hero-slide-link:focus-visible {
+  outline-color: #9bcba3;
+}
+
+:root[data-theme="dark"] .heading-count {
+  border-color: var(--theme-border);
+  color: #abd5b0;
+}
+
+:root[data-theme="dark"] .search-box:focus-within,
+:root[data-theme="dark"] .select-wrap:focus-within,
+:root[data-theme="dark"] .skill-search:focus-within,
+:root[data-theme="dark"] .skill-type-filter:focus-within,
+:root[data-theme="dark"] .field-label select:focus,
+:root[data-theme="dark"] .field-label input:focus,
+:root[data-theme="dark"] .item-picker-trigger:focus-visible,
+:root[data-theme="dark"] .map-search:focus-within {
+  border-color: var(--theme-focus);
+  outline-color: #35523b;
+}
+
+:root[data-theme="dark"] .search-icon {
+  border-color: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .search-icon::after {
+  background: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .search-box input,
+:root[data-theme="dark"] .select-wrap select,
+:root[data-theme="dark"] .skill-search input,
+:root[data-theme="dark"] .skill-type-filter select,
+:root[data-theme="dark"] .field-label select,
+:root[data-theme="dark"] .field-label input,
+:root[data-theme="dark"] .slime-picker-search,
+:root[data-theme="dark"] .map-search input {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .search-box input::placeholder,
+:root[data-theme="dark"] .skill-search input::placeholder,
+:root[data-theme="dark"] .slime-picker-search::placeholder,
+:root[data-theme="dark"] .map-search input::placeholder {
+  color: #aab8ad;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] kbd {
+  border-color: var(--theme-border);
+}
+
+:root[data-theme="dark"] thead,
+:root[data-theme="dark"] .skill-table thead,
+:root[data-theme="dark"] .skill-detail-stats > div,
+:root[data-theme="dark"] .item-picker-option:hover,
+:root[data-theme="dark"] .item-picker-option:focus-visible,
+:root[data-theme="dark"] .slime-picker-option:hover,
+:root[data-theme="dark"] .slime-picker-option:focus-visible,
+:root[data-theme="dark"] .map-location-button:hover,
+:root[data-theme="dark"] .map-location-button.is-selected {
+  background: var(--theme-raised);
+}
+
+:root[data-theme="dark"] tbody tr:hover,
+:root[data-theme="dark"] .skill-table tbody tr:hover,
+:root[data-theme="dark"] .skill-user-card:hover,
+:root[data-theme="dark"] .skill-user-card:focus-visible,
+:root[data-theme="dark"] .slime-picker-trigger:hover,
+:root[data-theme="dark"] .slime-picker-trigger[aria-expanded="true"],
+:root[data-theme="dark"] .item-picker-trigger:hover,
+:root[data-theme="dark"] .item-picker-trigger[aria-expanded="true"] {
+  border-color: #55745d;
+  background: var(--theme-hover);
+}
+
+:root[data-theme="dark"] td,
+:root[data-theme="dark"] .skill-table td,
+:root[data-theme="dark"] .slime-summary-table,
+:root[data-theme="dark"] .slime-summary-table tr + tr,
+:root[data-theme="dark"] .skill-detail-users,
+:root[data-theme="dark"] .item-picker-clear,
+:root[data-theme="dark"] .simulator-results-wrap,
+:root[data-theme="dark"] .map-slime-list li,
+:root[data-theme="dark"] .synthesis-recipe-meta {
+  border-color: var(--theme-border-soft);
+}
+
+:root[data-theme="dark"] .empty-state > span,
+:root[data-theme="dark"] .skill-sort-indicator,
+:root[data-theme="dark"] .simulator-operator,
+:root[data-theme="dark"] .simulator-arrow,
+:root[data-theme="dark"] .recipe-plus,
+:root[data-theme="dark"] .recipe-arrow {
+  color: #9ab79e;
+}
+
+:root[data-theme="dark"] .detail-summary-link:hover,
+:root[data-theme="dark"] .detail-summary-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+:root[data-theme="dark"] .skill-detail-stats > div {
+  background: var(--theme-raised);
+}
+
+:root[data-theme="dark"] .skill-detail-users {
+  border-color: var(--theme-border-soft);
+}
+
+:root[data-theme="dark"] .skill-user-card:hover,
+:root[data-theme="dark"] .skill-user-card:focus-visible {
+  border-color: #55745d;
+}
+
+:root[data-theme="dark"] .button-secondary {
+  border-color: #45634b;
+  background: #25392a;
+  color: #c7e4ca;
+}
+
+:root[data-theme="dark"] .button-secondary:hover,
+:root[data-theme="dark"] .simulator-reset:hover {
+  border-color: #64826a;
+  background: #2e4633;
+}
+
+:root[data-theme="dark"] .selection-placeholder,
+:root[data-theme="dark"] .slime-picker-option-id,
+:root[data-theme="dark"] .item-picker-empty,
+:root[data-theme="dark"] .slime-picker-empty {
+  color: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .item-picker-image-placeholder,
+:root[data-theme="dark"] .synthesis-result-placeholder,
+:root[data-theme="dark"] .synthesis-item-placeholder {
+  border-color: #506653;
+  background: linear-gradient(145deg, #26382a, #1d2b21);
+  color: #afc8b1;
+}
+
+:root[data-theme="dark"] .synthesis-picker-legend {
+  background: var(--theme-raised);
+  color: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .simulator-empty,
+:root[data-theme="dark"] .section-empty {
+  border-color: var(--theme-border);
+  color: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .simulator-result {
+  border-color: var(--theme-border);
+  background: var(--theme-raised);
+}
+
+:root[data-theme="dark"] .detail-synthesis-group-heading {
+  border-color: #3b5942;
+  border-left-color: #709b78;
+  background: #203326;
+  color: #d3e8d5;
+}
+
+:root[data-theme="dark"] .detail-synthesis-group-count {
+  background: #314d37;
+  color: #d3e8d5;
+}
+
+:root[data-theme="dark"] .detail-synthesis-recipe {
+  background: linear-gradient(110deg, #222e26, #1c251f 55%);
+}
+
+:root[data-theme="dark"] .synthesis-ingredient-options,
+:root[data-theme="dark"] .synthesis-result-flow {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .synthesis-operator {
+  background: #304234;
+  color: #b3d2b6;
+}
+
+:root[data-theme="dark"] .synthesis-reverse:hover {
+  background: #3a5540;
+  color: #d4ead7;
+}
+
+:root[data-theme="dark"] .synthesis-arrow {
+  background: #304b36;
+  color: #c5e1c8;
+}
+
+:root[data-theme="dark"] .synthesis-meta-item {
+  background: #29372b;
+}
+
+:root[data-theme="dark"] .synthesis-meta-item > span {
+  color: #aab8ad;
+}
+
+:root[data-theme="dark"] .synthesis-ingredient {
+  background: #3b3523;
+}
+
+:root[data-theme="dark"] .synthesis-ingredient strong {
+  color: #e3cf92;
+}
+
+:root[data-theme="dark"] .map-search {
+  border-color: var(--theme-border);
+}
+
+:root[data-theme="dark"] .map-canvas {
+  border-color: var(--theme-border);
+  background-color: #1b2a20;
+  background-image:
+    radial-gradient(ellipse at 26% 22%, #2c4230 0 9%, transparent 9.5%),
+    radial-gradient(ellipse at 77% 69%, #2c4230 0 13%, transparent 13.5%),
+    linear-gradient(32deg, transparent 48%, #2b3d2e 49%, #2b3d2e 50%, transparent 51%);
+}
+
+:root[data-theme="dark"] .map-contour {
+  border-color: #435b46;
+}
+
+:root[data-theme="dark"] .contour-three {
+  border-color: #4a614c;
+}
+
+:root[data-theme="dark"] .map-canvas-label,
+:root[data-theme="dark"] .map-canvas-caption {
+  color: #aec1ad;
+}
+
+:root[data-theme="dark"] .map-canvas-star {
+  color: #bdd29e;
+}
+
+:root[data-theme="dark"] .map-canvas-message {
+  border-color: var(--theme-border);
+  background: #1c251fee;
+}
+
+:root[data-theme="dark"] .map-canvas-message > span {
+  color: #a4c6a2;
+}
+
+:root[data-theme="dark"] .map-canvas-message p {
+  color: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .map-pin {
+  border-color: #83b58a;
+}
+
+:root[data-theme="dark"] .detail-synthesis-recipe,
+:root[data-theme="dark"] .synthesis-result-placeholder,
+:root[data-theme="dark"] .synthesis-item-placeholder {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  border-color: var(--theme-border);
+  color: #c3e1c7;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover,
+:root[data-theme="dark"] .theme-toggle:focus-visible {
+  border-color: #63866a;
+  background: var(--theme-hover);
+}
+
+:root[data-theme="dark"] .theme-toggle:focus-visible,
+:root[data-theme="dark"] .menu-toggle:focus-visible {
+  outline-color: #55745d;
+}
+
+@media (max-width: 760px) {
+  .theme-toggle {
+    margin-left: 9px;
+  }
+
+  .game-label {
+    margin-left: 10px;
+  }
+
+  :root[data-theme="dark"] .topnav {
+    border-color: var(--theme-border);
+    background: var(--theme-surface);
+  }
+
+  :root[data-theme="dark"] .topnav-link:hover,
+  :root[data-theme="dark"] .topnav-link:focus-visible,
+  :root[data-theme="dark"] .topnav-link.is-active {
+    background: var(--theme-hover);
+  }
+
+  :root[data-theme="dark"] .menu-toggle {
+    border-color: var(--theme-border);
+    background: var(--theme-surface);
+    color: #c3e1c7;
+  }
+
+  :root[data-theme="dark"] .menu-toggle:hover,
+  :root[data-theme="dark"] .menu-toggle:focus-visible,
+  :root[data-theme="dark"] .menu-toggle[aria-expanded="true"] {
+    border-color: #63866a;
+    background: var(--theme-hover);
+  }
+}
 @media (min-width: 1200px) {
   .site-shell {
     padding-right: 5.5%;
