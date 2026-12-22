@@ -1200,7 +1200,7 @@ export const slimes: Slime[] = [
     id: 94,
     name: "Ladif",
     dataStatus: "pending",
-    type1: null,
+    type1: "electric",
     type2: null,
     locations: null,
     traits: null,

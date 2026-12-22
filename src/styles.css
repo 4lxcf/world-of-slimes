@@ -275,7 +275,6 @@ h1 span {
   left: 52%;
   width: 290px;
   height: 190px;
-  border: 1px solid #dce7dbaa;
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(-18deg);
 }
@@ -368,7 +367,6 @@ h1 span {
   left: 11%;
   width: 172px;
   height: 172px;
-  border: 1px solid #cbdcc3;
   border-radius: 50%;
   background: radial-gradient(circle, #e1edda99 0%, #eaf1e500 70%);
   content: "";
@@ -3279,7 +3277,6 @@ table.is-empty {
 }
 
 :root[data-theme="dark"] .hero-art::before {
-  border-color: #344638;
   background: radial-gradient(circle, #27392b99 0%, #1a251c00 70%);
 }
 
@@ -3303,7 +3300,6 @@ table.is-empty {
 }
 
 :root[data-theme="dark"] .hero-slide-link::before {
-  border-color: #3b5140;
   background: radial-gradient(circle, #30473599 0%, #25372a00 70%);
 }
 
