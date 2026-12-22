@@ -128,6 +128,10 @@ app.innerHTML = `
         <span></span><span></span><span></span>
       </button>
       <span class="game-label"><span class="status-dot"></span> WORLD OF SLIMES</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle-label">Escuro</span>
+      </button>
     </header>
 
     <main id="home-content">
@@ -249,6 +253,7 @@ const detailScreen = getRequiredElement<HTMLElement>("#detail-screen");
 const sectionScreen = getRequiredElement<HTMLElement>("#section-screen");
 const primaryNavigation = getRequiredElement<HTMLElement>("#primary-navigation");
 const menuToggle = getRequiredElement<HTMLButtonElement>(".menu-toggle");
+const themeToggle = getRequiredElement<HTMLButtonElement>("#theme-toggle");
 const heroCarousel = getRequiredElement<HTMLElement>("#featured-slimes");
 const heroSlides = [...heroCarousel.querySelectorAll<HTMLElement>("[data-hero-slide]")];
 const heroCarouselProgress = getRequiredElement<HTMLElement>(".hero-carousel-progress-bar");
@@ -256,6 +261,23 @@ let activeHeroSlideIndex = 0;
 const HERO_SLIDE_DURATION_MS = 10_000;
 let selectedMapLocationId: string = locations[0]?.id ?? "";
 let selectedSynthesisItem: ItemId | null = null;
+
+function syncThemeToggle(): void {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-label", isDark ? "Ativar tema claro" : "Ativar tema escuro");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.innerHTML = `<span class="theme-toggle-icon" aria-hidden="true">${isDark ? "☀" : "☾"}</span><span class="theme-toggle-label">${isDark ? "Claro" : "Escuro"}</span>`;
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    ?.setAttribute("content", isDark ? "#141b16" : "#f7f8f4");
+}
+
+syncThemeToggle();
+themeToggle.addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("slimepedia-theme", theme);
+  syncThemeToggle();
+});
 
 const SYNTHESIS_LEVEL_MIN = 4;
 const SYNTHESIS_LEVELS_PER_RANGE = 3;
