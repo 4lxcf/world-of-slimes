@@ -1085,10 +1085,21 @@ tbody tr:hover {
 }
 
 .skill-table-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #2e3931;
   font-weight: 600;
   text-decoration: none;
   text-underline-offset: 3px;
+}
+
+.skill-list-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 4px;
+  object-fit: contain;
 }
 
 .skill-table-link:hover,
@@ -1106,34 +1117,42 @@ tbody tr:hover {
 
 .skill-category-badge {
   display: inline-flex;
+  min-height: 20px;
   align-items: center;
   justify-content: center;
   min-width: 64px;
-  padding: 5px 7px;
-  border: 1px solid #e2ebe0;
-  border-radius: 4px;
-  background: #f2f6f0;
-  color: #55745a;
-  font-size: 8px;
-  font-weight: 600;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 999px;
+  background: #4b515c;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .skill-kind-physical {
-  border-color: #efdfd3;
-  background: #faf2ec;
-  color: #986a4c;
+  border-color: #c77a70;
+  background: #7a3d38;
+  color: #fff;
+}
+
+.skill-kind-magic {
+  border-color: #8589c9;
+  background: #45467a;
+  color: #fff;
 }
 
 .skill-kind-status {
-  border-color: #e5e0ef;
-  background: #f5f2fa;
-  color: #756590;
+  border-color: #c2a66f;
+  background: #665538;
+  color: #fff;
 }
 
 .skill-kind-unknown {
-  border-color: #e7e9e6;
-  background: #f5f6f4;
-  color: #7d857e;
+  border-color: #929eaa;
+  background: #4b515c;
+  color: #fff;
 }
 
 .skill-detail-card {
@@ -1149,6 +1168,21 @@ tbody tr:hover {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+}
+
+.skill-detail-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 18px;
+}
+
+.skill-detail-icon {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: contain;
 }
 
 .skill-detail-heading .eyebrow {
@@ -1996,6 +2030,9 @@ tbody tr:hover {
 }
 
 .map-sidebar {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
   max-height: 670px;
   padding: 13px;
   overflow: hidden;
@@ -2023,16 +2060,63 @@ tbody tr:hover {
 }
 
 .map-list-label {
-  margin: 16px 0 8px;
+  flex: 0 0 auto;
+  margin: 14px 0 8px;
   color: #909991;
   font-family: var(--mono);
   font-size: 8px;
   letter-spacing: 0.45px;
 }
 
-.map-location-list {
-  max-height: 555px;
+.map-area-list {
+  display: grid;
+  max-height: 225px;
+  flex: 0 1 auto;
+  gap: 3px;
   overflow-y: auto;
+}
+
+.map-area-button {
+  display: flex;
+  width: 100%;
+  min-height: 31px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #657168;
+  cursor: pointer;
+  font-size: 10px;
+  text-align: left;
+}
+
+.map-area-button small {
+  margin-left: auto;
+  color: #909991;
+  font-family: var(--mono);
+  font-size: 8px;
+}
+
+.map-location-list {
+  min-height: 0;
+  max-height: 270px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+.map-area-button,
+.map-location-button {
+  color: #657168;
+}
+
+.map-area-button:hover,
+.map-area-button.is-selected,
+.map-location-button:hover,
+.map-location-button.is-selected {
+  background: #f0f5ee;
+  color: #365f43;
 }
 
 .map-location-button {
@@ -2049,12 +2133,6 @@ tbody tr:hover {
   cursor: pointer;
   font-size: 10px;
   text-align: left;
-}
-
-.map-location-button:hover,
-.map-location-button.is-selected {
-  background: #f0f5ee;
-  color: #365f43;
 }
 
 .map-pin {
@@ -2088,100 +2166,59 @@ tbody tr:hover {
   border: 1px solid #e0e8dd;
   border-radius: 7px;
   background-color: #edf2e9;
-  background-image: radial-gradient(ellipse at 26% 22%, #dfeadd 0 9%, transparent 9.5%), radial-gradient(ellipse at 77% 69%, #dfeadd 0 13%, transparent 13.5%), linear-gradient(32deg, transparent 48%, #e3eadf 49%, #e3eadf 50%, transparent 51%);
 }
 
-.map-contour {
+.map-canvas-art {
   position: absolute;
-  width: 64%;
-  height: 50%;
-  border: 1px solid #d1dfce;
-  border-radius: 47% 53% 63% 37% / 45% 38% 62% 55%;
-  transform: rotate(-24deg);
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.contour-one {
-  top: 8%;
-  left: -9%;
+.map-canvas::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #15251c75, transparent 38%, transparent 65%, #15251c66);
+  content: "";
+  pointer-events: none;
 }
 
-.contour-two {
-  right: -8%;
-  bottom: 1%;
-  width: 70%;
-  transform: rotate(31deg);
-}
-
-.contour-three {
-  top: 27%;
-  left: 28%;
-  width: 46%;
-  height: 38%;
-  border-color: #d9e4d5;
-  transform: rotate(6deg);
+.map-canvas-copy {
+  position: absolute;
+  z-index: 1;
+  top: 17px;
+  left: 18px;
+  display: grid;
+  gap: 3px;
+  color: #fff;
+  text-shadow: 0 1px 5px #1f3328a8;
 }
 
 .map-canvas-label,
 .map-canvas-caption {
-  position: absolute;
-  z-index: 1;
-  color: #91a08f;
   font-family: var(--mono);
   font-size: 8px;
   letter-spacing: 0.8px;
 }
 
-.map-canvas-label {
-  top: 17px;
-  left: 18px;
+.map-canvas-copy strong {
+  font-family: "Changa One", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.map-canvas-location {
+  font-size: 9px;
 }
 
 .map-canvas-caption {
-  right: 17px;
-  bottom: 15px;
-  font-size: 7px;
-}
-
-.map-canvas-star {
-  position: absolute;
-  top: 23%;
-  right: 24%;
-  color: #91ad86;
-  font-size: 21px;
-}
-
-.map-canvas-message {
   position: absolute;
   z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: min(270px, 80%);
-  padding: 18px;
-  border: 1px solid #e1e8de;
-  border-radius: 6px;
-  background: #ffffffeb;
-  text-align: center;
-  transform: translate(-50%, -50%);
-}
-
-.map-canvas-message > span {
-  display: block;
-  margin-bottom: 4px;
-  color: #799779;
-  font-size: 21px;
-}
-
-.map-canvas-message strong {
-  color: #526354;
-  font-family: "Changa One", sans-serif;
-  font-size: 12px;
-}
-
-.map-canvas-message p {
-  margin: 6px 0 0;
-  color: #879188;
-  font-size: 9px;
-  line-height: 1.5;
+  bottom: 15px;
+  left: 18px;
+  color: #fff;
+  font-size: 7px;
+  text-shadow: 0 1px 4px #1f3328;
 }
 
 .map-location-detail {
@@ -2256,6 +2293,10 @@ tbody tr:hover {
   padding: 20px;
   color: #89928b;
   font-size: 10px;
+}
+
+.map-detail-placeholder p {
+  margin: 7px 0 0;
 }
 
 .detail-card {
@@ -3066,6 +3107,40 @@ table.is-empty {
   white-space: nowrap;
 }
 
+.language-toggle {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  margin-left: 12px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green-dark);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.language-toggle:hover,
+.language-toggle:focus-visible {
+  border-color: #8aaf91;
+  background: #f0f4ec;
+}
+
+.language-toggle:focus-visible {
+  outline: 2px solid #dceadd;
+  outline-offset: 2px;
+}
+
+.language-code {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.35px;
+}
+
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
   border-color: #8aaf91;
@@ -3159,6 +3234,7 @@ table.is-empty {
 :root[data-theme="dark"] .synthesis-result-unknown-name,
 :root[data-theme="dark"] .simulator-result-number,
 :root[data-theme="dark"] .map-list-label,
+:root[data-theme="dark"] .map-area-button small,
 :root[data-theme="dark"] .map-location-arrow,
 :root[data-theme="dark"] .map-no-locations,
 :root[data-theme="dark"] .map-canvas-label,
@@ -3215,7 +3291,7 @@ table.is-empty {
 :root[data-theme="dark"] .synthesis-meta-item strong,
 :root[data-theme="dark"] .section-empty strong,
 :root[data-theme="dark"] .map-location-button,
-:root[data-theme="dark"] .map-canvas-message strong,
+:root[data-theme="dark"] .map-area-button,
 :root[data-theme="dark"] .map-detail-heading h3,
 :root[data-theme="dark"] .detail-card h2,
 :root[data-theme="dark"] .detail-list li strong {
@@ -3363,7 +3439,9 @@ table.is-empty {
 :root[data-theme="dark"] .slime-picker-option:hover,
 :root[data-theme="dark"] .slime-picker-option:focus-visible,
 :root[data-theme="dark"] .map-location-button:hover,
-:root[data-theme="dark"] .map-location-button.is-selected {
+:root[data-theme="dark"] .map-location-button.is-selected,
+:root[data-theme="dark"] .map-area-button:hover,
+:root[data-theme="dark"] .map-area-button.is-selected {
   background: var(--theme-raised);
 }
 
@@ -3520,40 +3598,6 @@ table.is-empty {
 :root[data-theme="dark"] .map-canvas {
   border-color: var(--theme-border);
   background-color: #1b2a20;
-  background-image:
-    radial-gradient(ellipse at 26% 22%, #2c4230 0 9%, transparent 9.5%),
-    radial-gradient(ellipse at 77% 69%, #2c4230 0 13%, transparent 13.5%),
-    linear-gradient(32deg, transparent 48%, #2b3d2e 49%, #2b3d2e 50%, transparent 51%);
-}
-
-:root[data-theme="dark"] .map-contour {
-  border-color: #435b46;
-}
-
-:root[data-theme="dark"] .contour-three {
-  border-color: #4a614c;
-}
-
-:root[data-theme="dark"] .map-canvas-label,
-:root[data-theme="dark"] .map-canvas-caption {
-  color: #aec1ad;
-}
-
-:root[data-theme="dark"] .map-canvas-star {
-  color: #bdd29e;
-}
-
-:root[data-theme="dark"] .map-canvas-message {
-  border-color: var(--theme-border);
-  background: #1c251fee;
-}
-
-:root[data-theme="dark"] .map-canvas-message > span {
-  color: #a4c6a2;
-}
-
-:root[data-theme="dark"] .map-canvas-message p {
-  color: var(--theme-muted);
 }
 
 :root[data-theme="dark"] .map-pin {
@@ -3571,8 +3615,19 @@ table.is-empty {
   color: #c3e1c7;
 }
 
+:root[data-theme="dark"] .language-toggle {
+  border-color: var(--theme-border);
+  color: #c3e1c7;
+}
+
 :root[data-theme="dark"] .theme-toggle:hover,
 :root[data-theme="dark"] .theme-toggle:focus-visible {
+  border-color: #63866a;
+  background: var(--theme-hover);
+}
+
+:root[data-theme="dark"] .language-toggle:hover,
+:root[data-theme="dark"] .language-toggle:focus-visible {
   border-color: #63866a;
   background: var(--theme-hover);
 }
@@ -3584,6 +3639,10 @@ table.is-empty {
 
 @media (max-width: 760px) {
   .theme-toggle {
+    margin-left: 9px;
+  }
+
+  .language-toggle {
     margin-left: 9px;
   }
 
@@ -3989,7 +4048,11 @@ table.is-empty {
   }
 
   .map-sidebar {
-    max-height: 330px;
+    max-height: 520px;
+  }
+
+  .map-area-list {
+    max-height: 150px;
   }
 
   .map-location-list {

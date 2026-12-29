@@ -3,13 +3,16 @@ import { slimeImages } from "./data/slime-images";
 import { itemImages } from "./data/item-images";
 import { items, type ItemId } from "./data/items";
 import { locations } from "./data/locations";
+import { getMapAreaForLocation, mapAreas, type MapAreaId } from "./data/map-areas";
 import { skills, type Skill, type SkillCategory, type SkillRange } from "./data/skills";
+import { skillImages } from "./data/skill-images";
 import { syntheses } from "./data/syntheses";
 import { traits } from "./data/traits";
 import { traitImages } from "./data/trait-images";
 import { slimeTypes, type SlimeTypeId } from "./data/types";
 import { typeImages } from "./data/type-images";
 import { getSlimeList, type SortKey } from "./lib/slime-list";
+import { applyLocale, getLocale, setLocale, type Locale } from "./i18n";
 import "./styles.css";
 
 function getRequiredElement<T extends Element>(selector: string): T {
@@ -61,7 +64,7 @@ function renderTraitCell(slime: Slime): string {
     if (!trait) {
       throw new Error(`Trait não cadastrada: ${traitId}`);
     }
-    return `<span class="summary-trait" title="${escapeHtml(trait.description)}"><img class="trait-icon" src="${imagePath}" alt="" aria-hidden="true">${escapeHtml(name)}</span>`;
+    return `<span class="summary-trait" data-no-translate title="${escapeHtml(trait.description)}"><img class="trait-icon" src="${imagePath}" alt="" aria-hidden="true">${escapeHtml(name)}</span>`;
   }).join("");
   return `<div class="summary-traits list-traits">${renderedTraits}</div>`;
 }
@@ -71,7 +74,7 @@ function renderTypeTag(type: SlimeTypeId): string {
   if (!imagePath) {
     throw new Error(`Imagem do tipo não cadastrada: ${type}`);
   }
-  return `<span class="type-tag type-tag-${escapeHtml(type)}"><span class="type-tag-icon" aria-hidden="true"><img src="${imagePath}" alt=""></span>${escapeHtml(getTypeName(type))}</span>`;
+  return `<span class="type-tag type-tag-${escapeHtml(type)}" data-no-translate><span class="type-tag-icon" aria-hidden="true"><img src="${imagePath}" alt=""></span>${escapeHtml(getTypeName(type))}</span>`;
 }
 
 const slimesById = new Map(slimes.map((slime) => [slime.id, slime]));
@@ -114,37 +117,41 @@ function renderFeaturedSlime(slime: Slime, index: number): string {
 app.innerHTML = `
   <div class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Slimepedia, página inicial">
+      <a class="brand" href="#" aria-label="Slimepedia, home page">
         <span class="brand-mark" aria-hidden="true"><span></span></span>
         <span class="brand-name">slimepedia<span>.</span></span>
       </a>
-      <nav class="topnav" id="primary-navigation" aria-label="Navegação principal">
+      <nav class="topnav" id="primary-navigation" aria-label="Main navigation">
         <a class="topnav-link" href="#slimes">Slimepedia</a>
         <a class="topnav-link" href="#skills">Skills</a>
-        <a class="topnav-link" href="#sinteses">Sínteses</a>
+        <a class="topnav-link" href="#sinteses">Syntheses</a>
         <a class="topnav-link" href="#map">Map</a>
       </nav>
-      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="primary-navigation" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <span class="game-label"><span class="status-dot"></span> WORLD OF SLIMES</span>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
-        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
-        <span class="theme-toggle-label">Escuro</span>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="English (US)">
+        <span class="language-code" aria-hidden="true">EN-US</span>
+        <span class="language-toggle-label">English</span>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false">
+        <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span class="theme-toggle-label">Light</span>
       </button>
     </header>
 
     <main id="home-content">
       <section class="intro" id="intro">
         <div class="intro-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> GUIA DA COMUNIDADE</p>
-          <h1>Conheça cada<br /><span>slime.</span></h1>
-          <p class="intro-description">Seu guia para descobrir, comparar e encontrar os slimes de World of Slimes.</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> COMMUNITY GUIDE</p>
+          <h1>Know every<br /><span>slime.</span></h1>
+          <p class="intro-description">Your guide to discovering, comparing, and finding the slimes of World of Slimes.</p>
         </div>
         <div class="hero-art">
           <div class="hero-showcase">
-            <p class="hero-showcase-label"><span aria-hidden="true">✦</span> DESCOBERTAS RECENTES</p>
-            <section class="hero-carousel" id="featured-slimes" aria-label="Últimos slimes identificados" aria-roledescription="carrossel">
+            <p class="hero-showcase-label"><span aria-hidden="true">✦</span> RECENT DISCOVERIES</p>
+            <section class="hero-carousel" id="featured-slimes" aria-label="Latest identified slimes" aria-roledescription="carousel">
               <div class="hero-carousel-track" aria-live="off">
                 ${featuredSlimes.map(renderFeaturedSlime).join("")}
               </div>
@@ -157,45 +164,45 @@ app.innerHTML = `
       <section class="catalog" id="slimes" aria-labelledby="catalog-heading">
         <div class="catalog-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> A ENCICLOPÉDIA</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE ENCYCLOPEDIA</p>
             <h2 id="catalog-heading">Slimepedia <span class="heading-count" id="total-count"></span></h2>
           </div>
-          <p class="catalog-note">Tudo o que você precisa saber,<br />em um só lugar.</p>
+          <p class="catalog-note">Everything you need to know,<br />all in one place.</p>
         </div>
 
         <div class="demo-notice" role="note">
           <span class="notice-icon" aria-hidden="true">i</span>
-          <p><strong>Catálogo em construção.</strong> Os registros ainda sem dados estão marcados como pendentes; informações não confirmadas não foram inventadas.</p>
+          <p><strong>Catalog in progress.</strong> Records without data are marked as pending; unconfirmed information has not been invented.</p>
         </div>
 
         <div class="toolbar">
           <label class="search-box">
-            <span class="sr-only">Buscar por nome ou número</span>
+            <span class="sr-only">Search by name or number</span>
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="search" type="search" placeholder="Buscar slime por nome ou número..." autocomplete="off" />
+            <input id="search" type="search" placeholder="Search slime by name or number..." autocomplete="off" />
             <kbd>/</kbd>
           </label>
           <label class="select-wrap">
-            <span class="sr-only">Filtrar por tipo</span>
+            <span class="sr-only">Filter by type</span>
             <select id="type-filter">
-              <option value="all">Todas as categorias</option>
+              <option value="all">All categories</option>
               ${slimeTypes.map(({ id, name }) => `<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`).join("")}
             </select>
             <span class="select-chevron" aria-hidden="true">⌄</span>
           </label>
           <label class="select-wrap">
-            <span class="sr-only">Filtrar por Trait</span>
+            <span class="sr-only">Filter by Trait</span>
             <select id="trait-filter">
-              <option value="all">Todas as Traits</option>
+              <option value="all">All Traits</option>
               ${traits.map(({ id, name }) => `<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`).join("")}
             </select>
             <span class="select-chevron" aria-hidden="true">⌄</span>
           </label>
           <label class="select-wrap sort-wrap">
-            <span class="sr-only">Ordenar lista</span>
+            <span class="sr-only">Sort list</span>
             <select id="sort-by">
-              <option value="id">Número: menor primeiro</option>
-              <option value="name">Nome: A a Z</option>
+              <option value="id">Number: lowest first</option>
+              <option value="name">Name: A to Z</option>
             </select>
             <span class="select-chevron" aria-hidden="true">⌄</span>
           </label>
@@ -205,10 +212,10 @@ app.innerHTML = `
           <table>
             <thead>
               <tr>
-                <th scope="col">Nº</th>
+                <th scope="col">No.</th>
                 <th scope="col">Slime</th>
-                <th scope="col">Tipo 1</th>
-                <th scope="col">Tipo 2</th>
+                <th scope="col">Type 1</th>
+                <th scope="col">Type 2</th>
                 <th scope="col">Traits</th>
               </tr>
             </thead>
@@ -216,13 +223,13 @@ app.innerHTML = `
           </table>
           <div class="empty-state" id="empty-state" hidden>
             <span aria-hidden="true">⌕</span>
-            <strong>Nenhum slime encontrado</strong>
-            <p>Tente buscar por outro nome ou ajustar os filtros.</p>
+            <strong>No slimes found</strong>
+            <p>Try another name or adjust the filters.</p>
           </div>
         </div>
         <div class="list-footer">
           <span id="result-count" aria-live="polite"></span>
-          <span class="footer-legend"><i></i> Dados demonstrativos</span>
+          <span class="footer-legend"><i></i> Demonstration data</span>
         </div>
       </section>
     </main>
@@ -234,7 +241,7 @@ app.innerHTML = `
         <span class="brand-mark" aria-hidden="true"><span></span></span>
         <span class="brand-name">slimepedia<span>.</span></span>
       </a>
-      <p>Feito por fãs, para fãs. Um projeto independente da comunidade.</p>
+      <p>Made by fans, for fans. An independent community project.</p>
       <span class="footer-year">WORLD OF SLIMES · 2026</span>
     </footer>
   </div>
@@ -254,19 +261,26 @@ const sectionScreen = getRequiredElement<HTMLElement>("#section-screen");
 const primaryNavigation = getRequiredElement<HTMLElement>("#primary-navigation");
 const menuToggle = getRequiredElement<HTMLButtonElement>(".menu-toggle");
 const themeToggle = getRequiredElement<HTMLButtonElement>("#theme-toggle");
+const languageToggle = getRequiredElement<HTMLButtonElement>("#language-toggle");
 const heroCarousel = getRequiredElement<HTMLElement>("#featured-slimes");
 const heroSlides = [...heroCarousel.querySelectorAll<HTMLElement>("[data-hero-slide]")];
 const heroCarouselProgress = getRequiredElement<HTMLElement>(".hero-carousel-progress-bar");
+const uniqueLocations = [...new Map(locations.map((location) => [location.id, location] as const)).values()];
 let activeHeroSlideIndex = 0;
 const HERO_SLIDE_DURATION_MS = 10_000;
-let selectedMapLocationId: string = locations[0]?.id ?? "";
+let selectedMapLocationId: string = uniqueLocations[0]?.id ?? "";
+let selectedMapAreaId: MapAreaId | "" = uniqueLocations[0]
+  ? getMapAreaForLocation(uniqueLocations[0].id)?.id ?? ""
+  : "";
 let selectedSynthesisItem: ItemId | null = null;
 
 function syncThemeToggle(): void {
   const isDark = document.documentElement.dataset.theme === "dark";
-  themeToggle.setAttribute("aria-label", isDark ? "Ativar tema claro" : "Ativar tema escuro");
+  themeToggle.setAttribute("aria-label", isDark
+    ? (getLocale() === "pt-BR" ? "Tema escuro" : "Dark theme")
+    : (getLocale() === "pt-BR" ? "Tema claro" : "Light theme"));
   themeToggle.setAttribute("aria-pressed", String(isDark));
-  themeToggle.innerHTML = `<span class="theme-toggle-icon" aria-hidden="true">${isDark ? "☀" : "☾"}</span><span class="theme-toggle-label">${isDark ? "Claro" : "Escuro"}</span>`;
+  themeToggle.innerHTML = `<span class="theme-toggle-icon" aria-hidden="true">${isDark ? "☾" : "☀"}</span><span class="theme-toggle-label">${getLocale() === "pt-BR" ? (isDark ? "Escuro" : "Claro") : (isDark ? "Dark" : "Light")}</span>`;
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
     ?.setAttribute("content", isDark ? "#141b16" : "#f7f8f4");
 }
@@ -277,6 +291,29 @@ themeToggle.addEventListener("click", () => {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem("slimepedia-theme", theme);
   syncThemeToggle();
+});
+
+function syncLanguageToggle(): void {
+  const locale = getLocale();
+  languageToggle.setAttribute("aria-label", locale === "pt-BR" ? "Português (Brasil)" : "English (US)");
+  languageToggle.innerHTML = locale === "pt-BR"
+    ? '<span class="language-code" aria-hidden="true">PT-BR</span><span class="language-toggle-label">Português</span>'
+    : '<span class="language-code" aria-hidden="true">EN-US</span><span class="language-toggle-label">English</span>';
+}
+
+languageToggle.addEventListener("click", () => {
+  const locale: Locale = getLocale() === "en-US" ? "pt-BR" : "en-US";
+  setLocale(locale);
+  syncLanguageToggle();
+  syncThemeToggle();
+  renderSlimes();
+  renderRoute();
+  syncLanguageToggle();
+  applyLocale(locale);
+
+  syncLanguageToggle();
+  document.documentElement.lang = getLocale();
+  applyLocale(getLocale());
 });
 
 const SYNTHESIS_LEVEL_MIN = 4;
@@ -416,7 +453,7 @@ function renderSummaryTraits(slime: Slime): string {
     if (!imagePath) {
       throw new Error(`Imagem da Trait não cadastrada: ${traitId}`);
     }
-    return `<span class="summary-trait" title="${escapeHtml(trait.description)}"><img class="trait-icon" src="${imagePath}" alt="" aria-hidden="true">${escapeHtml(trait.name)}</span>`;
+    return `<span class="summary-trait" data-no-translate title="${escapeHtml(trait.description)}"><img class="trait-icon" src="${imagePath}" alt="" aria-hidden="true">${escapeHtml(trait.name)}</span>`;
   }).join("")}</div>`;
 }
 
@@ -917,6 +954,7 @@ function renderSynthesisResults(): void {
     </div>
     <p class="simulator-footnote">Resultados atualizados com as opções selecionadas. Só são exibidas receitas catalogadas; outras combinações ainda podem ser descobertas.</p>
   `;
+  applyLocale(getLocale());
 }
 
 function renderSynthesisPage(): void {
@@ -1191,15 +1229,33 @@ function renderSynthesisPage(): void {
 }
 
 function renderMapLocations(query: string): void {
+  const areaList = sectionScreen.querySelector<HTMLDivElement>("#map-area-list");
   const list = sectionScreen.querySelector<HTMLDivElement>("#map-location-list");
   const detail = sectionScreen.querySelector<HTMLDivElement>("#map-location-detail");
-  if (!list || !detail) {
+  const canvas = sectionScreen.querySelector<HTMLDivElement>("#map-canvas");
+  if (!areaList || !list || !detail || !canvas) {
     return;
   }
 
+  const activeMapArea = mapAreas.find(({ id }) => id === selectedMapAreaId);
+  const activeAreaLocationCount = activeMapArea
+    ? uniqueLocations.filter((location) => getMapAreaForLocation(location.id)?.id === activeMapArea.id).length
+    : 0;
+  areaList.innerHTML = mapAreas.map((mapArea) => {
+    const locationCount = uniqueLocations.filter(
+      (location) => getMapAreaForLocation(location.id)?.id === mapArea.id,
+    ).length;
+    return `
+      <button class="map-area-button${mapArea.id === selectedMapAreaId ? " is-selected" : ""}" type="button" data-map-area-id="${mapArea.id}" aria-pressed="${mapArea.id === selectedMapAreaId}" aria-label="Selecionar área ${escapeHtml(mapArea.name)}, ${locationCount} ${locationCount === 1 ? "local" : "locais"}">
+        <span>${escapeHtml(mapArea.name)}</span><small>${locationCount}</small>
+      </button>
+    `;
+  }).join("");
+
   const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
-  const filteredLocations = locations.filter((location) =>
-    location.name.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
+  const filteredLocations = uniqueLocations.filter((location) =>
+    (!selectedMapAreaId || getMapAreaForLocation(location.id)?.id === selectedMapAreaId)
+      && location.name.toLocaleLowerCase("pt-BR").includes(normalizedQuery),
   ).sort((first, second) => first.name.localeCompare(second.name, "pt-BR"));
   if (filteredLocations.length === 0) {
     selectedMapLocationId = "";
@@ -1208,16 +1264,39 @@ function renderMapLocations(query: string): void {
     selectedMapLocationId = filteredLocations[0].id;
   }
   list.innerHTML = filteredLocations.length === 0
-    ? '<p class="map-no-locations">Nenhum local encontrado.</p>'
+    ? `<p class="map-no-locations">${activeMapArea && activeAreaLocationCount === 0 ? "Ainda não há locais catalogados nesta área." : "Nenhum local corresponde à busca."}</p>`
     : filteredLocations.map((location) => `
         <button class="map-location-button${location.id === selectedMapLocationId ? " is-selected" : ""}" type="button" data-location-id="${escapeHtml(location.id)}" aria-pressed="${location.id === selectedMapLocationId}">
           <span class="map-pin" aria-hidden="true"></span><span>${escapeHtml(location.name)}</span><span class="map-location-arrow" aria-hidden="true">→</span>
         </button>
       `).join("");
 
-  const location = locations.find(({ id }) => id === selectedMapLocationId);
+  const location = uniqueLocations.find(({ id }) => id === selectedMapLocationId);
+  const mapArea = location ? getMapAreaForLocation(location.id) : activeMapArea;
+  canvas.innerHTML = mapArea
+    ? `
+      <svg class="map-canvas-art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração original da região ${escapeHtml(mapArea.name)}">
+        <use href="/images/maps/regions.svg#area-${mapArea.id}"></use>
+      </svg>
+      <div class="map-canvas-copy">
+        <span class="map-canvas-label">ÁREA DO MUNDO</span>
+        <strong>${escapeHtml(mapArea.name)}</strong>
+        <span class="map-canvas-location">${location ? `Local selecionado: ${escapeHtml(location.name)}` : "Ainda sem locais catalogados"}</span>
+      </div>
+      <span class="map-canvas-caption">ILUSTRAÇÃO ORIGINAL · SEM COORDENADAS</span>
+    `
+    : '<div class="map-detail-placeholder">Nenhuma área associada ao local selecionado.</div>';
   if (!location) {
-    detail.innerHTML = `<div class="map-detail-placeholder">${filteredLocations.length === 0 ? "Nenhum local corresponde à busca." : "Selecione um local para consultar os registros disponíveis."}</div>`;
+    detail.innerHTML = `
+      <div class="map-detail-placeholder">
+        <strong>${activeMapArea ? escapeHtml(activeMapArea.name) : "Área selecionada"}</strong>
+        <p>${activeAreaLocationCount === 0
+          ? "Ainda não há locais catalogados nesta área."
+          : filteredLocations.length === 0 && normalizedQuery
+            ? "Nenhum local corresponde à busca."
+            : "Selecione um local para consultar os slimes registrados."}</p>
+      </div>
+    `;
     return;
   }
   const foundSlimes = slimes.filter((slime) =>
@@ -1225,7 +1304,7 @@ function renderMapLocations(query: string): void {
   );
   detail.innerHTML = `
     <div class="map-detail-heading"><span class="map-pin map-pin-large" aria-hidden="true"></span><div><p class="eyebrow">LOCAL SELECIONADO</p><h3>${escapeHtml(location.name)}</h3></div></div>
-    <p class="map-detail-note">${foundSlimes.length} slime${foundSlimes.length === 1 ? "" : "s"} com localização registrada</p>
+    <p class="map-detail-note">${mapArea ? `Área: ${escapeHtml(mapArea.name)} · ` : ""}${foundSlimes.length} slime${foundSlimes.length === 1 ? "" : "s"} com localização registrada</p>
     ${foundSlimes.length > 0
       ? `<ul class="map-slime-list">${foundSlimes.map((slime) => {
           const entries = slime.locations?.filter(({ locationId }) => locationId === location.id) ?? [];
@@ -1236,14 +1315,15 @@ function renderMapLocations(query: string): void {
         }).join("")}</ul>`
       : '<div class="section-empty map-empty"><strong>Nenhum registro associado</strong><p>Os slimes encontrados neste local ainda serão catalogados.</p></div>'}
   `;
+  applyLocale(getLocale());
 }
 
 function getSkillCategoryLabel(category: SkillCategory): string {
   switch (category) {
     case "physical":
-      return "Física";
+      return "Physical";
     case "magic":
-      return "Mágica";
+      return "Magic";
     case "status":
       return "Status";
   }
@@ -1254,7 +1334,7 @@ function renderSkillCategories(categories: Skill["category"]): string {
     return '<span class="type-empty">Categoria a catalogar</span>';
   }
   return `<span class="skill-category-badges">${categories.map((category) =>
-    `<span class="skill-category-badge skill-kind-${category}">${escapeHtml(getSkillCategoryLabel(category))}</span>`,
+    `<span class="skill-category-badge skill-kind-${category}" data-no-translate>${escapeHtml(getSkillCategoryLabel(category))}</span>`,
   ).join("")}</span>`;
 }
 
@@ -1400,7 +1480,7 @@ function renderSkillCards(
 
   list.innerHTML = filteredSkills.map((skill) => `
     <tr>
-      <td><a class="skill-table-link" href="#skill/${skill.id}">${escapeHtml(skill.name)}</a></td>
+      <td><a class="skill-table-link" href="#skill/${skill.id}"><img class="skill-list-icon" src="${skillImages[skill.id]}" alt="" aria-hidden="true" loading="lazy">${escapeHtml(skill.name)}</a></td>
       <td>${renderSkillElementalType(skill.type)}</td>
       <td>${renderSkillCategories(skill.category)}</td>
       <td>${escapeHtml(formatSkillRange(skill.mpCost))}</td>
@@ -1411,6 +1491,7 @@ function renderSkillCards(
 
   count.textContent = `Exibindo ${filteredSkills.length} de ${skills.length} skills`;
   emptyState.hidden = filteredSkills.length > 0;
+  applyLocale(getLocale());
 }
 
 function renderSkillsPage(): void {
@@ -1492,9 +1573,12 @@ function renderSkillDetails(skill: Skill): void {
     <a class="back-link" href="#skills"><span aria-hidden="true">←</span> Voltar às Skills</a>
     <section class="skill-detail-card">
       <header class="skill-detail-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> SKILL CATALOGADA</p>
-          <h1 class="section-title">${escapeHtml(skill.name)}<span>.</span></h1>
+        <div class="skill-detail-title">
+          <img class="skill-detail-icon" src="${skillImages[skill.id]}" alt="" aria-hidden="true">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> SKILL CATALOGADA</p>
+            <h1 class="section-title">${escapeHtml(skill.name)}<span>.</span></h1>
+          </div>
         </div>
         ${renderSkillCategories(skill.category)}
       </header>
@@ -1527,30 +1611,48 @@ function renderMapPage(): void {
     <section class="section-heading">
       <p class="eyebrow"><span class="eyebrow-line"></span> GUIA DA COMUNIDADE</p>
       <h1 class="section-title">Map<span>.</span></h1>
-      <p class="section-description">Explore os locais conhecidos e descubra quais slimes já foram registrados por lá.</p>
+      <p class="section-description">Explore as regiões ilustradas, encontre locais conhecidos e consulte os slimes registrados.</p>
     </section>
     <div class="demo-notice" role="note">
       <span class="notice-icon" aria-hidden="true">i</span>
-      <p><strong>Mapa em preparação.</strong> Esta prévia organiza os locais e avistamentos registrados. As posições no mapa do jogo serão adicionadas depois.</p>
+      <p><strong>Mapas ilustrativos originais.</strong> As regiões agrupam locais conhecidos; as ilustrações não representam coordenadas ou rotas oficiais.</p>
     </div>
     <section class="map-layout" aria-label="Explorar locais">
       <aside class="map-sidebar">
         <label class="map-search"><span class="sr-only">Buscar local</span><span class="search-icon" aria-hidden="true"></span><input id="map-search" type="search" placeholder="Buscar local..." autocomplete="off" /></label>
-        <p class="map-list-label">${locations.length} LOCAIS NO CATÁLOGO</p>
+        <p class="map-list-label">${mapAreas.length} ÁREAS ILUSTRADAS</p>
+        <div class="map-area-list" id="map-area-list"></div>
+        <p class="map-list-label">${uniqueLocations.length} LOCAIS NO CATÁLOGO</p>
         <div class="map-location-list" id="map-location-list"></div>
       </aside>
       <div class="map-main">
-        <div class="map-canvas" role="img" aria-label="Prévia decorativa do mapa; posições reais ainda não disponíveis">
-          <div class="map-contour contour-one"></div><div class="map-contour contour-two"></div><div class="map-contour contour-three"></div>
-          <span class="map-canvas-label">MAPA DO MUNDO</span><span class="map-canvas-caption">POSIÇÕES A CATALOGAR</span><span class="map-canvas-star" aria-hidden="true">✳</span>
-          <div class="map-canvas-message"><span aria-hidden="true">⌖</span><strong>O mapa está sendo preparado</strong><p>Locais selecionáveis e dados de avistamento já estão disponíveis.</p></div>
-        </div>
+        <div class="map-canvas" id="map-canvas" aria-live="polite"></div>
         <section class="map-location-detail" id="map-location-detail" aria-live="polite"></section>
       </div>
     </section>
   `;
   sectionScreen.querySelector<HTMLInputElement>("#map-search")?.addEventListener("input", (event) => {
     renderMapLocations((event.currentTarget as HTMLInputElement).value);
+  });
+  sectionScreen.querySelector<HTMLDivElement>("#map-area-list")?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) {
+      return;
+    }
+    const button = target.closest<HTMLButtonElement>("[data-map-area-id]");
+    const mapArea = mapAreas.find(({ id }) => id === button?.dataset.mapAreaId);
+    if (!mapArea) {
+      return;
+    }
+    selectedMapAreaId = mapArea.id;
+    const search = sectionScreen.querySelector<HTMLInputElement>("#map-search");
+    if (search) {
+      search.value = "";
+    }
+    selectedMapLocationId = uniqueLocations.find(
+      (location) => getMapAreaForLocation(location.id)?.id === mapArea.id,
+    )?.id ?? "";
+    renderMapLocations("");
   });
   sectionScreen.querySelector<HTMLDivElement>("#map-location-list")?.addEventListener("click", (event) => {
     const target = event.target;
@@ -1559,10 +1661,12 @@ function renderMapPage(): void {
     }
     const button = target.closest<HTMLButtonElement>("[data-location-id]");
     const locationId = button?.dataset.locationId;
-    if (!locationId || !locations.some(({ id }) => id === locationId)) {
+    const location = uniqueLocations.find(({ id }) => id === locationId);
+    if (!location) {
       return;
     }
-    selectedMapLocationId = locationId;
+    selectedMapLocationId = location.id;
+    selectedMapAreaId = getMapAreaForLocation(location.id)?.id ?? "";
     renderMapLocations(sectionScreen.querySelector<HTMLInputElement>("#map-search")?.value ?? "");
   });
   renderMapLocations("");
@@ -1627,6 +1731,7 @@ function renderRoute(): void {
   homeContent.hidden = true;
   detailScreen.hidden = false;
   window.scrollTo(0, 0);
+  applyLocale(getLocale());
 }
 
 totalCount.textContent = String(slimes.length).padStart(2, "0");
@@ -1665,6 +1770,7 @@ function renderSlimes(): void {
   emptyState.hidden = filteredSlimes.length > 0;
   rows.closest("table")?.classList.toggle("is-empty", filteredSlimes.length === 0);
   resultCount.textContent = `Exibindo ${filteredSlimes.length} de ${slimes.length} slimes`;
+  applyLocale(getLocale());
 }
 
 searchInput.addEventListener("input", renderSlimes);

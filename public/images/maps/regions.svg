@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <symbol id="area-abandoned-zone" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#c6d6ba"/>
+    <path d="M0 267 92 208l90 21 78-96 111 18 105-83 164 60v232H0Z" fill="#a2bc8f"/>
+    <path d="m75 265 96-81 67 22 82-107 79 15 83-59 80 38-41 70-89 16-64 70-98 9-74 60-105-6Z" fill="#dfc99a"/>
+    <path d="M42 318c84-57 122-28 181-88s79-96 139-71 81 41 124 6 79-32 119-8" fill="none" stroke="#f6edce" stroke-width="13" stroke-linecap="round"/>
+    <path d="m300 161 36-36 37 7-3 36-29 17Z" fill="#8b8b79"/><path d="m336 125 15-24 23 31" fill="#6f776b"/>
+    <g fill="#577c5b"><circle cx="91" cy="147" r="20"/><circle cx="121" cy="129" r="15"/><circle cx="147" cy="151" r="18"/><circle cx="512" cy="239" r="20"/><circle cx="543" cy="220" r="17"/><circle cx="572" cy="242" r="21"/></g>
+    <g fill="#7a6e5e"><path d="m214 270 24-34 25 34Z"/><path d="m239 270 24-34 25 34Z"/></g>
+    <circle cx="455" cy="155" r="7" fill="#f3a75e"/><circle cx="186" cy="268" r="6" fill="#f3a75e"/>
+  </symbol>
+  <symbol id="area-badland" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#e7c98d"/>
+    <path d="M0 247 80 214l72 22 74-82 64 29 87-98 75 29 85-65 103 43v268H0Z" fill="#d49b69"/>
+    <path d="m62 277 20-91 46-37 52 24 6 71Zm182 19 18-108 48-56 49 25 21 141Zm180-19 24-119 48-42 51 24 18 137Z" fill="#bb7657"/>
+    <path d="M0 314c86-28 133-3 202-45s91-36 150-4 101 32 156-10 87-30 132-10" fill="none" stroke="#f6e2b2" stroke-width="13" stroke-linecap="round"/>
+    <g fill="#8f644e"><path d="m104 226 23-38 23 38Z"/><path d="m449 171 20-34 20 34Z"/><path d="m511 252 17-28 17 28Z"/></g>
+    <g fill="#69835b"><circle cx="72" cy="303" r="10"/><circle cx="552" cy="304" r="12"/><circle cx="578" cy="288" r="8"/></g>
+    <circle cx="308" cy="274" r="8" fill="#efb95f"/><circle cx="414" cy="191" r="7" fill="#efb95f"/>
+  </symbol>
+  <symbol id="area-beach" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#83c9ce"/>
+    <path d="M0 65c82 28 122 10 181 35s84 60 162 47 111-50 178-32 81 48 119 27v218H0Z" fill="#b9e2d3"/>
+    <path d="M0 205c71-27 129-19 179 11s90 35 143 7 95-56 152-33 99 50 166 15v155H0Z" fill="#f0d99f"/>
+    <path d="M43 248c81-45 133-13 195 19s100 9 142-18 83-27 126 2 73 31 102 20" fill="none" stroke="#fff0c7" stroke-width="11" stroke-linecap="round"/>
+    <path d="m101 139 33-61 34 61Zm404 4 29-52 29 52Z" fill="#548978"/>
+    <g fill="#397f79"><circle cx="105" cy="85" r="20"/><circle cx="135" cy="67" r="18"/><circle cx="166" cy="88" r="20"/><circle cx="501" cy="100" r="18"/><circle cx="529" cy="83" r="17"/><circle cx="557" cy="102" r="18"/></g>
+    <g fill="#e98e73"><path d="M245 257q10-21 20 0-10 17-20 0Z"/><path d="M425 178q9-19 18 0-9 16-18 0Z"/></g>
+    <circle cx="319" cy="98" r="7" fill="#fff3cd"/><circle cx="372" cy="285" r="6" fill="#fff3cd"/>
+  </symbol>
+  <symbol id="area-cave" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#343a50"/>
+    <path d="M0 279 72 225l63 12 66-94 78 19 69-87 70 27 66-67 83 63 73-25v287H0Z" fill="#4a5169"/>
+    <path d="M54 289c65-63 116-36 167-83s81-77 133-56 86 55 139 30 81-18 113 8" fill="none" stroke="#777b91" stroke-width="15" stroke-linecap="round"/>
+    <path d="m160 265 24-74 24 74Zm56 42 21-105 23 105Zm206-16 25-92 24 92Zm62-17 19-64 19 64Z" fill="#6fc8c0"/>
+    <path d="m163 265 21-61 24 61Zm57 42 17-83 19 83Zm206-16 20-70 25 70Z" fill="#a5efdc"/>
+    <g fill="#9198ab"><circle cx="91" cy="112" r="8"/><circle cx="114" cy="98" r="5"/><circle cx="511" cy="170" r="8"/><circle cx="538" cy="152" r="5"/></g>
+    <path d="M0 326q84-25 168 0t168 0 168 0 136 0v34H0Z" fill="#292e42"/>
+  </symbol>
+  <symbol id="area-cemetery" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#c8c0d0"/>
+    <path d="M0 246 82 198l78 20 75-87 93 23 66-63 80 27 79-42 87 49v235H0Z" fill="#aaa5b7"/>
+    <path d="M0 299c78-35 132-17 190-51s100-48 151-23 88 47 147 16 103-32 152-5v124H0Z" fill="#879b83"/>
+    <path d="M54 298c67-37 117-18 171-47s86-34 130-12 87 33 131 5 84-26 126-8" fill="none" stroke="#e9ddbd" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#707381"><path d="M108 218h27v40h-27z"/><path d="M103 211h37v13h-37z"/><path d="M321 263h25v35h-25z"/><path d="M316 255h35v12h-35z"/><path d="M509 197h28v40h-28z"/><path d="M504 189h38v13h-38z"/></g>
+    <g fill="#667d68"><circle cx="73" cy="174" r="23"/><circle cx="94" cy="154" r="18"/><circle cx="565" cy="253" r="23"/><circle cx="589" cy="232" r="18"/></g>
+    <circle cx="223" cy="160" r="7" fill="#f0c77e"/><circle cx="435" cy="270" r="6" fill="#f0c77e"/>
+  </symbol>
+  <symbol id="area-hidden-coast" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#60b6c1"/>
+    <path d="M0 68q86 25 117 79t-8 92q-32 34-7 121H0Zm640 35q-87-6-117 51t-6 89q35 37 3 117h120Z" fill="#9bd1c4"/>
+    <path d="M85 62c84 30 103 89 144 106s71 13 106 47 48 79 117 91 112 22 133 54H60q45-43 13-84t12-94Z" fill="#e5d39e"/>
+    <path d="M116 95c44 42 32 79 72 104s67 13 98 47 40 77 91 89" fill="none" stroke="#fff0c7" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#3e8477"><circle cx="187" cy="72" r="20"/><circle cx="215" cy="58" r="17"/><circle cx="239" cy="79" r="20"/><circle cx="470" cy="180" r="21"/><circle cx="497" cy="164" r="17"/><circle cx="523" cy="184" r="20"/></g>
+    <g fill="#f4a47b"><path d="M347 263q10-20 20 0-10 17-20 0Z"/><path d="M278 203q8-17 16 0-8 14-16 0Z"/></g>
+    <circle cx="567" cy="287" r="7" fill="#fff1d2"/>
+  </symbol>
+  <symbol id="area-icefield" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#c5e0e8"/>
+    <path d="M0 265 94 156l61 62 92-132 83 107 82-114 76 107 72-66 80 86v194H0Z" fill="#92bacb"/>
+    <path d="m202 157 45-71 46 61-28-15-17 20-17-12Z" fill="#f4f6ed"/><path d="m367 149 45-70 49 68-31-16-18 20-17-12Z" fill="#f4f6ed"/>
+    <path d="M0 293c87-36 135-16 203 13s106 14 162-15 110-26 160 1 77 32 115 13v55H0Z" fill="#e5f0e9"/>
+    <path d="M66 324c68-21 107-1 166-8s79-34 130-22 87 34 139 17 90-18 118-2" fill="none" stroke="#a9d2d7" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#6c9eac"><path d="m101 268 19-39 19 39Z"/><path d="m534 278 20-42 20 42Z"/><path d="m565 278 17-34 17 34Z"/></g>
+    <circle cx="313" cy="259" r="8" fill="#fff"/><circle cx="402" cy="292" r="6" fill="#fff"/>
+  </symbol>
+  <symbol id="area-makina" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#bcc9c3"/>
+    <path d="M0 258 85 214l69 21 72-85 81 22 86-96 72 27 66-59 109 52v264H0Z" fill="#93aaa0"/>
+    <path d="M65 287 133 213l74 7 79-77 80 13 83-71 75 39-41 79-87 12-71 74-96 4-68 56Z" fill="#cfb681"/>
+    <path d="M74 309c95-57 137-25 194-89s82-58 126-36 76 41 124 3 72-27 101-9" fill="none" stroke="#f0dfb8" stroke-width="11" stroke-linecap="round"/>
+    <g fill="#78877f"><path d="M258 175h72v52h-72z"/><path d="M277 146h34v29h-34z"/><path d="M429 114h54v45h-54z"/><path d="M443 92h27v22h-27z"/></g>
+    <g fill="#d18d5c"><circle cx="295" cy="203" r="15"/><circle cx="455" cy="138" r="12"/></g>
+    <g fill="none" stroke="#677e76" stroke-width="7"><circle cx="367" cy="206" r="18"/><circle cx="523" cy="218" r="14"/></g>
+    <circle cx="151" cy="269" r="7" fill="#ecb96f"/>
+  </symbol>
+  <symbol id="area-mountain" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#b9d1c4"/>
+    <path d="M0 273 71 214l62 18 87-132 70 73 92-125 74 105 74-71 110 112v166H0Z" fill="#789f89"/>
+    <path d="m175 166 45-66 37 60-27-13-13 17-16-12Z" fill="#eef0dc"/><path d="m340 153 42-105 50 92-29-17-20 22-18-14Z" fill="#f2f1e2"/><path d="m493 172 37-41 41 44-27-9-15 15-17-12Z" fill="#eef0dc"/>
+    <path d="M0 312c85-23 132-13 190 6s106 18 162-12 104-31 152-6 88 28 136 7v53H0Z" fill="#a7c39a"/>
+    <path d="M83 325c78-20 119-4 172-19s71-37 123-27 82 32 130 19 82-18 110-7" fill="none" stroke="#ecdfb8" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#537b66"><circle cx="90" cy="270" r="17"/><circle cx="115" cy="254" r="14"/><circle cx="550" cy="279" r="18"/><circle cx="574" cy="260" r="15"/></g>
+  </symbol>
+  <symbol id="area-noecheon" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#b5d6c6"/>
+    <path d="M0 203 79 147l88 34 73-92 81 60 78-88 83 85 84-50 74 61v203H0Z" fill="#82b391"/>
+    <path d="M0 296c85-36 129-23 189 2s112 16 156-23 74-70 123-48 82 49 172 10v123H0Z" fill="#60aeb1"/>
+    <path d="M0 321c85-34 133-19 194 5s105 10 149-27 72-70 120-49 90 44 177 7" fill="none" stroke="#c4e7d4" stroke-width="11" stroke-linecap="round"/>
+    <path d="M71 234c87 4 138-11 195-48s97-35 155-8 91 34 152 7" fill="none" stroke="#ead5a3" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#4b805d"><circle cx="109" cy="153" r="19"/><circle cx="136" cy="137" r="16"/><circle cx="165" cy="158" r="20"/><circle cx="471" cy="137" r="18"/><circle cx="498" cy="122" r="16"/><circle cx="526" cy="143" r="19"/></g>
+    <path d="m293 207 18-21 18 21v19h-36Zm78-7 17-20 17 20v17h-34Z" fill="#dfaa75"/>
+  </symbol>
+  <symbol id="area-ralus" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#a8d7d4"/>
+    <path d="M0 67q95 35 150 5t127 19 135 3 112 0 116-21v287H0Z" fill="#c4e2c6"/>
+    <path d="M0 264c78-42 122-33 174-10s84 41 145 22 98-65 159-46 93 58 162 28v102H0Z" fill="#72babb"/>
+    <path d="M0 291c69-35 112-27 165-4s92 38 151 16 98-62 155-44 97 55 169 23" fill="none" stroke="#d7f0dc" stroke-width="10" stroke-linecap="round"/>
+    <path d="M51 231c70-4 112-38 161-47s103 19 145 7 81-57 144-50 80 22 112 9" fill="none" stroke="#f0dba9" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#648a65"><circle cx="79" cy="135" r="20"/><circle cx="109" cy="117" r="16"/><circle cx="138" cy="139" r="19"/><circle cx="522" cy="141" r="20"/><circle cx="551" cy="123" r="16"/><circle cx="579" cy="144" r="19"/></g>
+    <g fill="#dd9c70"><path d="m255 192 28-30 28 30v33h-56Z"/><path d="m322 188 27-27 27 27v34h-54Z"/><path d="m390 193 25-28 25 28v31h-50Z"/></g>
+    <g fill="#f2d89e"><path d="m252 192 31-31 31 31Z"/><path d="m319 188 30-28 30 28Z"/><path d="m387 193 28-29 28 29Z"/></g>
+  </symbol>
+  <symbol id="area-shadow-forest" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#90b5a0"/>
+    <path d="M0 0h640v360H0Z" fill="#6e9a80"/>
+    <path d="M0 269c75-60 130-39 190-86s94-88 149-57 76 90 135 62 100-89 166-50v222H0Z" fill="#507b68"/>
+    <path d="M48 310c63-46 111-20 165-71s89-54 126-25 64 62 108 38 91-75 145-49" fill="none" stroke="#d9d4a9" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#315c50"><circle cx="71" cy="82" r="38"/><circle cx="124" cy="70" r="42"/><circle cx="174" cy="94" r="36"/><circle cx="451" cy="75" r="42"/><circle cx="509" cy="66" r="40"/><circle cx="567" cy="93" r="38"/><circle cx="80" cy="220" r="31"/><circle cx="566" cy="230" r="34"/></g>
+    <g fill="#8bc5a2"><circle cx="257" cy="235" r="8"/><circle cx="282" cy="218" r="6"/><circle cx="384" cy="269" r="7"/><circle cx="414" cy="252" r="5"/></g>
+    <g fill="#e5c27d"><path d="m229 290 12-24 12 24Z"/><path d="m431 205 10-20 10 20Z"/></g>
+  </symbol>
+  <symbol id="area-talpa" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#e7d49c"/>
+    <path d="M0 238 78 187l77 18 82-92 70 27 72-63 87 57 81-32 93 71v187H0Z" fill="#c8bd7d"/>
+    <path d="M0 299c73-39 129-40 189-11s103 39 160 4 92-46 145-21 94 45 146 12v77H0Z" fill="#91ae75"/>
+    <path d="M52 315c82-31 129-31 188-3s93 29 148-1 94-35 142-14 80 31 114 10" fill="none" stroke="#f0e1b4" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#729369"><circle cx="109" cy="169" r="19"/><circle cx="137" cy="154" r="15"/><circle cx="164" cy="176" r="19"/><circle cx="478" cy="191" r="20"/><circle cx="508" cy="174" r="16"/><circle cx="538" cy="196" r="20"/></g>
+    <g fill="#e0a970"><path d="m262 244 21-35 21 35Z"/><path d="m302 244 18-30 18 30Z"/></g>
+    <g fill="#f5e8bd"><circle cx="218" cy="276" r="5"/><circle cx="402" cy="305" r="6"/><circle cx="547" cy="258" r="5"/></g>
+  </symbol>
+  <symbol id="area-veldt" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#c4dcb3"/>
+    <path d="M0 206c72-71 150-63 214-10s101 57 163 17 115-66 171-19 64 51 92 39v127H0Z" fill="#98c08d"/>
+    <path d="M0 272c80-49 144-29 202 8s101 40 157 6 101-44 156-15 81 34 125 11v78H0Z" fill="#79ac79"/>
+    <path d="M0 325c75-23 125-10 184 8s113 9 167-11 102-23 159-7 91 15 130-1v46H0Z" fill="#c2d995"/>
+    <path d="M72 278c59-34 96-19 148 7s92 22 144-7 83-36 132-12 71 23 105 11" fill="none" stroke="#f1e4b7" stroke-width="10" stroke-linecap="round"/>
+    <path d="M282 191c26-20 55-17 71 4s12 38-11 49-46 4-62-12-17-29 2-41Z" fill="#79c5c1"/>
+    <g fill="#568262"><circle cx="107" cy="168" r="19"/><circle cx="135" cy="151" r="15"/><circle cx="164" cy="173" r="19"/><circle cx="502" cy="178" r="20"/><circle cx="532" cy="160" r="16"/><circle cx="560" cy="182" r="20"/></g>
+    <g fill="#e8bd72"><circle cx="228" cy="300" r="5"/><circle cx="423" cy="275" r="6"/><circle cx="378" cy="322" r="5"/></g>
+  </symbol>
+  <symbol id="area-witch-forest" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#b6a8c9"/>
+    <path d="M0 271c63-60 113-42 171-84s96-95 153-67 87 82 140 51 98-82 176-49v238H0Z" fill="#827795"/>
+    <path d="M45 311c72-44 115-24 171-65s91-47 131-21 72 60 120 31 89-66 126-43" fill="none" stroke="#e5d3a7" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#514c6a"><path d="m54 210 42-91 42 91Z"/><path d="m99 205 45-105 45 105Z"/><path d="m451 216 43-97 43 97Z"/><path d="m500 212 45-109 45 109Z"/></g>
+    <g fill="#6c617f"><circle cx="62" cy="128" r="27"/><circle cx="104" cy="103" r="29"/><circle cx="148" cy="126" r="27"/><circle cx="458" cy="133" r="27"/><circle cx="502" cy="104" r="30"/><circle cx="548" cy="130" r="28"/></g>
+    <g fill="#d69bdd"><circle cx="241" cy="255" r="8"/><circle cx="265" cy="238" r="6"/><circle cx="377" cy="282" r="8"/><circle cx="406" cy="263" r="6"/></g>
+    <g fill="#f3d996"><path d="m239 287 10-24 10 24Z"/><path d="m383 313 9-22 9 22Z"/></g>
+  </symbol>
+</svg>
